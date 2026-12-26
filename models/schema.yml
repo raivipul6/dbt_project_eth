@@ -1,0 +1,19 @@
+version: 2
+
+Models:
+  - name: contracts
+    description: "This table contains all the contracts deployed on the Ethereum blockchain."
+    columns:
+      - name: contract_address
+        description: "The unique address of the contract."
+        tests:
+          - not_null
+          - unique
+      - name: creator_address
+        description: "The address of the account that created the contract."
+        tests:
+          - not_null
+      - name: creation_block
+        description: "The block number in which the contract was created."
+        tests:
+          - not_null
