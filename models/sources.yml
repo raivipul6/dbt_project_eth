@@ -5,7 +5,7 @@ sources:
     database: ETH  
     schema: ETH_SCHEMA  
     tables:
-      description: "This table contains the list of all the contracts deployed on the Ethereum blockchain."
+      description: "This table contains the list of all the contracts deployed on the Ethereum"
       - name: CONTRACTS
       - name: TOKEN_TRANSFERS
       - name: TRANSACTIONS
