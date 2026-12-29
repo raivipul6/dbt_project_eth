@@ -1,19 +1,37 @@
 version: 2
+models:
+  - name: stablecoin_activity_per_day
+    latest_version: 1
+    config:
+      contract:
+        enforced: true
+        alias_type: true
 
-Models:
-  - name: contracts
-    description: "This table contains all the contracts deployed on the Ethereum blockchain."
     columns:
-      - name: contract_address
-        description: "The unique address of the contract."
-        tests:
-          - not_null
-          - unique
-      - name: creator_address
-        description: "The address of the account that created the contract."
-        tests:
-          - not_null
-      - name: creation_block
-        description: "The block number in which the contract was created."
-        tests:
-          - not_null
+      - name: date
+        data_type: date
+
+      - name: token_address
+        data_type: varchar
+
+      - name: stablecoin_type
+        data_type: varchar
+
+      - name: stablecoin_symbol
+        data_type: varchar
+
+      - name: total_usd_value
+        data_type: float
+
+    versions:
+    
+      - v: 1
+        # Matches what's above -- nothing more needed
+    
+      - v: 2
+        # Removed a column -- this is the breaking change!
+        columns:
+          # This means: use the 'columns' list from above, but exclude country_name
+          - include: all
+            exclude: [token_address, stablecoin_symbol]
+ 

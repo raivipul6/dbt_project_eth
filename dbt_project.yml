@@ -32,4 +32,14 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   dbt_first_project:
     +materialized: table
-    +tags: ['eth_sources','new']
+    +tags: ['eth_sources', 'crypto']
+    Mart:
+      +tags:
+        - powerbi
+        - report
+
+      stablecoin_activity_per_day:
+        +post-hook:
+          - "{{ create_latest_version_view() }}"
+        +grants:
+          select: []
