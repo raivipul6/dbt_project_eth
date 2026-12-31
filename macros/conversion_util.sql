@@ -1,6 +1,6 @@
 {% macro generic_conversion(input,num) %}
 
-sum({{ input }})/1e{{ num }}
+sum({{ input }}) / pow(10, {{ num }})
 
 {% endmacro %}
 

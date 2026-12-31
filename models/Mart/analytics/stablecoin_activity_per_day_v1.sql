@@ -15,5 +15,8 @@ where s.contract_address is not null
 
 group by 
 t.date,
-t.token_address
+t.token_address,
+s.type,
+s.symbol,
+s.decimals
 
