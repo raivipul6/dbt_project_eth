@@ -38,8 +38,10 @@ models:
         - powerbi
         - report
 
-      stablecoin_activity_per_day:
-        +post-hook:
-          - "{{ create_latest_version_view() }}"
-        +grants:
-          select: []
+      
+      analytics:
+        stablecoin_activity_per_day:
+          +post-hook:
+            - "{{ create_latest_version_view() }}"
+          +grants:
+            select: []
